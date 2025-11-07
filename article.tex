@@ -1,0 +1,104 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+
+\usepackage[english]{authblk}
+\author[1]{Lukas Eisenhauer}
+\author[1]{Conradin Klemm}
+\author[1]{Josefina König}
+
+\affil[1]{Kurs 1, Team 4}
+
+\usepackage[margin=2cm,includeheadfoot]{geometry}
+
+\usepackage{parskip}
+
+\renewcommand{\topfraction}{1}
+\renewcommand{\topfraction}{1}
+
+\usepackage[english]{babel}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+
+\setlength{\headheight}{15pt}
+
+\fancyhead[L]{Last update: \today}
+\fancyhead[C]{Experiment MOSFET}
+\fancyhead[R]{page \thepage}
+
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{mathptmx}
+\usepackage{wasysym}
+\usepackage{graphicx}
+\usepackage{textcomp, gensymb}
+\usepackage{bbm}
+
+\usepackage{subfig}
+\usepackage{array}
+\usepackage{siunitx}
+
+
+\usepackage{csquotes}
+\usepackage[backend=bibtex]{biblatex}
+\addbibresource{refs.bib}
+
+\usepackage{siunitx}
+\sisetup{
+  per-mode=fraction,
+  fraction-function=\tfrac
+}
+
+\usepackage{color}
+\usepackage{colortbl}
+\usepackage{float}
+\definecolor{gray}{gray}{0.75}
+\definecolor{gray5}{gray}{0.5}
+
+\setlength{\emergencystretch}{10pt}
+
+\usepackage{caption}
+\captionsetup{format=hang,labelfont=it,textfont=it}
+
+\newcommand*{\vv}[1]{\overrightarrow{\mkern0mu#1}}
+
+\newcommand{\specialcell}[2][c]{%
+\begin{tabular}[#1]{@{}c@{}}#2\end{tabular}}
+
+\begin{document}
+\pagenumbering{Roman}
+
+\title{MOSFET\\
+    \large FOPRA\\
+    \large Versuchsdurchführung am 13. November 2025}
+
+\date{\today}
+
+\maketitle
+\newpage
+\tableofcontents
+\newpage
+
+\pagenumbering{arabic}
+
+\section{Introduction}
+\input{introduction}
+
+\section{Theory}
+\input{theory}
+\section{Experimental Setup and Procedure}
+\input{Versuchsdurchführung}
+\section{Experimental results}
+\input{experiments}
+\section{Summary}
+\input{Zusammenfassung}
+\addcontentsline{toc}{section}{Appendices}
+\newpage
+\appendix
+\input{appendix}
+\printbibliography
+
+\end{document}
