@@ -1,0 +1,48 @@
+
+\subsection{Messung des MOS-Elements}
+\subsubsection{Kalibration der Kapazitätsmessung}
+
+
+
+
+
+\subsubsection{Charakterisierung des MOS-Elements}
+
+
+
+
+
+
+
+
+\subsubsection{Messung der MOSFET Eingangscharakteristik}
+
+
+
+\subsection{Messung der MOSFET Ausgangscharakteristik}
+Für zwei benachbarte Messpunkte $i$ und $i+1$ ergibt sich der Stromzuwachs mit 
+\begin{equation}
+\Delta I_{SD} = \frac{1}{2} 
+\left( 
+\left.\frac{\mathrm{d}I_{SD}}{\mathrm{d}U_{SD}}\right|_{i} 
++
+\left.\frac{\mathrm{d}I_{SD}}{\mathrm{d}U_{SD}}\right|_{i+1}
+\right)
+\cdot 
+\Delta U_{SD}
+\end{equation}
+wobei $\Delta U_{SD} = U_{SD}^{(i+1)} - U_{SD}^{(i)}$ ist. So kann durch sukzessive Aufsummierung aller $\Delta I_{SD}$ aus den gemessenen Werten \(\frac{dI_{SD}}{dV_{SD}}(V_{SD})\) die Kennlinie für Stromverlauf konstruiert werden. Die so berechneten Kennlinien sind in Abbilung xy zu sehen.
+
+% \begin{figure}
+%    \centering
+%    \includegraphics[width=0.9\textwidth]{files/2.7.pdf}
+%   \caption{}
+%    \label{fig:2.7}
+% \end{figure}
+
+Im Sättigungsbereich ist keine perfekte horizontale Linie zu erkennen, sondern eine leichte Steigung. Entgegen der Erwartungen wächst der Strom also auch nach Erreichen der Sättigungsspannung weiter. 
+Dies ist auf die Channel Length Modulation zurückzuführen. Nimmt die Gate Spannung zu, so vergrößert sich die pinch-off-Zone am Drain, wodurch die effektive Kanallänge des MOSFETs verkürzt wird. Dadurch wird der Kanalwiderstand verkleinert, weshalb mehr Strom fließen kann. 
+
+Um die Sättigungsspannung aus den Kennlinen zu bestimmen, wird jede Kennlinie in einen ohmschen Bereich (für kleine $U_{SD}$) und einen Sättigungsbereich unterteilt. In Abbildung xyy sind diese beiden Geraden für die Kennlinien verschiedener Gate Spannungen zu sehen. Der Schnittpunkt der beiden Geraden ergibt die Sättigungsspannung. 
+
+In Abbildung xyy ist die Sättigungsspannung in Abhängigkeit der Gate SPannung aufgetragen. 
