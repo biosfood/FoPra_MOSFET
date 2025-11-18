@@ -5,7 +5,7 @@
 \begin{figure}
    \centering
    \includegraphics[width=0.9\textwidth]{files/cal.pdf}
-   \caption{Kalibrationskurve für die MMessung der Kapazitäten.}
+   \caption{Kalibrationskurve für die Messung der Kapazitäten.}
    \label{fig:cal}
 \end{figure}
 
@@ -16,11 +16,28 @@ Aus der Kurvenanpassung an Gleichung \ref{eq:cal} ergibt sich
 \begin{equation}
     U_0 = \SI{12.5 +- 1.3}{\milli\volt}
 \end{equation}
+Mit dieser Kalibration kann eine unbekannte Kapazität bestimmt werden zu
+\begin{equation}
+    C = \frac {C_0}{\frac{U_0}U -1}.
+\end{equation}
 
 
 \subsubsection{Charakterisierung des MOS-Elements}
 
+\begin{figure}
+   \centering
+   \includegraphics[width=0.9\textwidth]{files/MOS_light.pdf}
+   \caption{Kalibrationskurve für die Messung der Kapazitäten.}
+   \label{fig:MOS_light}
+\end{figure}
 
+
+\begin{figure}
+   \centering
+   \includegraphics[width=0.9\textwidth]{files/MOS_nolight.pdf}
+   \caption{Kalibrationskurve für die Messung der Kapazitäten.}
+   \label{fig:MOS_nolight}
+\end{figure}
 
 
 
@@ -31,7 +48,9 @@ Aus der Kurvenanpassung an Gleichung \ref{eq:cal} ergibt sich
 
 
 
-\subsection{Messung der MOSFET Ausgangscharakteristik}
+\subsubsection{Messung der MOSFET Ausgangscharakteristik}
+
+
 Für zwei benachbarte Messpunkte $i$ und $i+1$ ergibt sich der Stromzuwachs mit 
 \begin{equation}
 \Delta I_{SD} = \frac{1}{2} 
@@ -43,18 +62,33 @@ Für zwei benachbarte Messpunkte $i$ und $i+1$ ergibt sich der Stromzuwachs mit
 \cdot 
 \Delta U_{SD}
 \end{equation}
-wobei $\Delta U_{SD} = U_{SD}^{(i+1)} - U_{SD}^{(i)}$ ist. So kann durch sukzessive Aufsummierung aller $\Delta I_{SD}$ aus den gemessenen Werten \(\frac{dI_{SD}}{dV_{SD}}(V_{SD})\) die Kennlinie für Stromverlauf konstruiert werden. Die so berechneten Kennlinien sind in Abbilung xy zu sehen.
+wobei $\Delta U_{SD} = U_{SD}^{(i+1)} - U_{SD}^{(i)}$ ist. So kann durch sukzessive Aufsummierung aller $\Delta I_{SD}$ aus den gemessenen Werten \(\frac{dI_{SD}}{dV_{SD}}(V_{SD})\) die Kennlinie für Stromverlauf konstruiert werden. Die so berechneten Kennlinien sind in Abbilung ~\ref{fig:2.7} zu sehen.
 
-% \begin{figure}
-%    \centering
-%    \includegraphics[width=0.9\textwidth]{files/2.7.pdf}
-%   \caption{}
-%    \label{fig:2.7}
-% \end{figure}
-
-Im Sättigungsbereich ist keine perfekte horizontale Linie zu erkennen, sondern eine leichte Steigung. Entgegen der Erwartungen wächst der Strom also auch nach Erreichen der Sättigungsspannung weiter. 
+ \begin{figure} [H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{files/2.7.pdf}
+   \caption{Ausgangskennlinien des MOSFETs bei unterschiedlichen Gate Spannungen}
+    \label{fig:2.7}
+ \end{figure}
+ %vllt lieber log y-Achse...
+Der Stromfluss steigt für alle Gate Spannungen anfangs sehr steil, bevor er ein fast waagrechtes Plateau erreicht. 
+Im Sättigungsbereich ist jedoch keine perfekte horizontale Linie zu erkennen, sondern eine leichte Steigung. Entgegen der Erwartungen wächst der Strom also auch nach Erreichen der Sättigungsspannung weiter. 
 Dies ist auf die Channel Length Modulation zurückzuführen. Nimmt die Gate Spannung zu, so vergrößert sich die pinch-off-Zone am Drain, wodurch die effektive Kanallänge des MOSFETs verkürzt wird. Dadurch wird der Kanalwiderstand verkleinert, weshalb mehr Strom fließen kann. 
+Dieser Anstieg des Stroms ist annähernd linear in der Drain-Spannung.
 
-Um die Sättigungsspannung aus den Kennlinen zu bestimmen, wird jede Kennlinie in einen ohmschen Bereich (für kleine $U_{SD}$) und einen Sättigungsbereich unterteilt. In Abbildung xyy sind diese beiden Geraden für die Kennlinien verschiedener Gate Spannungen zu sehen. Der Schnittpunkt der beiden Geraden ergibt die Sättigungsspannung. 
+Um die Sättigungsspannung aus den Kennlinen zu bestimmen, wird jede Kennlinie in einen ohmschen Bereich (für kleine $U_{SD}$) und einen Sättigungsbereich unterteilt. In Abbildung ~\ref{fig:2.81} sind diese beiden Geraden für die Kennlinien verschiedener Gate Spannungen zu sehen. Der Schnittpunkt der beiden Geraden ergibt die Sättigungsspannung.
 
-In Abbildung xyy ist die Sättigungsspannung in Abhängigkeit der Gate SPannung aufgetragen. 
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{files/2.81.pdf}
+   \caption{Ausgangskennlinien des MOSFETs bei unterschiedlichen Gate Spannungen mit jeweils den zwei Geraden, deren Schnittpunkte Werte für die Sättigungspannungen liefern}
+    \label{fig:2.81}
+ \end{figure}
+% den Plot könnte man acuh weglassen 
+In Abbildung ~\ref{fig:2.82} ist die Sättigungsspannung in Abhängigkeit der Gate SPannung aufgetragen. Es ist ein annähernd linearer Zusammenhang zu erkennen. 
+ \begin{figure} [H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{files/2.82.pdf}
+   \caption{Sättigungsspannung in Abhängigkeit der Gate Spannung mit   linearer Ausgleichsgerade}
+    \label{fig:2.82}
+ \end{figure}
