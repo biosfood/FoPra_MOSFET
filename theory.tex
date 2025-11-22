@@ -2,7 +2,7 @@
 Ein MOS System ist ein Kondensator, der in einem Halbleiter sehr klein gebaut werden kann.
 
 
-Die Erste lage Besteht aus einem Metall (M), das auf eine Lage Siliziumoxid (O) auf einem Siliziumkristall (S) aufgetragen wird. Die Silizium- und Metalllagen agieren dann jeweils als die Lagen des Kondensators, während die Siliziumoxidschicht das dielektrische Material in einem konventionellen Kondensator entspricht. In Abbildung \ref{fig:MOS_structure} ist der schematische Aufbau eines MOS-Elements dargestellt. Konventionen entsprechen wird der Silizium-Kristall mit der Masse bezeichnet, das mit der Metallelektrode verbundene Gate mit der Gate-Spannung $V_g$.
+Die Erste lage Besteht aus einem Metall (M), das auf eine Lage Siliziumoxid (O) auf einem Siliziumkristall (S) aufgetragen wird. Die Silizium- und Metalllagen agieren dann jeweils als die Lagen des Kondensators, während die Siliziumoxidschicht das dielektrische Material in einem konventionellen Kondensator entspricht. In Abbildung \ref{fig:MOS_structure} ist der schematische Aufbau eines MOS-Elements dargestellt. Konventionen entsprechen wird der Silizium-Kristall mit der Masse bezeichnet, das mit der Metallelektrode verbundene Gate mit der Gate-Spannung $V_g$. Der Siliziumkörper des MOS-Elements ist dotiert und sowohl n-Typ  als auch p-Typ Dotierungen sind hier möglich.
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.5\textwidth]{files/MOS-Berkley.png}
@@ -10,10 +10,25 @@ Die Erste lage Besteht aus einem Metall (M), das auf eine Lage Siliziumoxid (O) 
     \label{fig:MOS_structure}
 \end{figure}
 
+Wird eine Spannung $V_g$ and das Gate des MOS-Elements angelegt, ist zwischen 3 verschiedenen Phasen zu unterscheiden, die hier anhand eines p-Type gedopten Siliziumkristalls dargestellt werden sollen:
 
+Wird eine negative Spannung $V_g<0$ am Gate angelegt, wandern Löcher (positive Ladungsträger) im Silizium an die Silizium-Siliziumdioxid-Grenze, bis ein Gleichgewichtszustand erreicht ist. Dadurch besteht an der Grenze eine positive Oberflächenladung. Dadurch werden die Energiebänder im Silizium nach oben gebogen \cite{Sze}.
 
+Für keine oder eine leicht positive Spannung $V_g \geq 0$ am Gate hingen werden die Löcher von der Grenze abgestoßen, die Energien im Silizium werden nach unten verschoben. Weil keine Ladungsträger an der Silizium-Siliziumdioxid-Grenze vorhanden sind, heißt dies die Verarmungsphase \cite{Sze}.
+
+Für große positive Gatespannungen $V_g \gg 0$ werden freie Elektronen im Silizium an die Grenzfläche gezogen. Dies entspricht einer Inversion der normal im Silizium vorhandenen Ladungsträger und die Energiebänder werden weiter nach unten gezogen. Die Elektronen können sich auf der Grenzfläche frei bewegen und machen die Grenzfläche im Fall der Inversion sehr leitfähig \cite{Sze}.
+
+Für ein n-typ dotiertes MOS-Element sind diese Zusammenhänge umgekehrt, weil die freien Ladungsträger Elektronen sind. In Abbildung \ref{fig:MOS_bands} sind diese Phasen für die verschiedenen Dotierungsarten dargestellt.
 
 Obwohl ein MOS-Kondensator kein sehr häufig in der Elektronik verwendetes Bauteil ist, ist er dennoch von Zentraler Bedeutung zum Bau von MOS-Feldeffektrtransitoren (MOSFETs) \cite{Hu}.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.8\textwidth]{files/MOS-Sze.png}
+    \caption{Energiebänder eines MOS-Elements für (a) Akkumulation, (b) Verarmung und (c) Inversion \cite{Sze}. Die oben dargestellen Bilder entsprechen einem p-Dotierten Silizium, die unteren einem n-type Halbleiter. Es wird deutlich, dass die Wahl der Dotierung die Funktionsweise des MOS-Elements umkehrt.}
+    \label{fig:MOS_bands}
+\end{figure}
+
 
 \subsection{MOSFET}
 
