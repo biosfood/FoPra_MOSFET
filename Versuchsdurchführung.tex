@@ -1,26 +1,26 @@
-\subsection{MOS}
+\subsection{Charakterisierung eines MOS-Elements}
 Zur Messung der Kapazität des MOS-Elements wird dieses in einem Spanunngsteiler aus zwei Kapazitäten gemessen. In Abbildung \ref{fig:schematic} ist die verwendete Schaltung dargestellt.
 
-
-\begin{figure}
-    \centering
-    \includegraphics[width=0.8\textwidth]{files/MOS-Sze.png}
-    \caption{Energiebänder eines MOS-Elements für (a) Akkumulation, (b) Verarmung und (c) Inversion \cite{Sze}. Die oben dargestellen Bilder entsprechen einem p-Dotierten Silizium, die unteren einem n-type Halbleiter. Es wird deutlich, dass die Wahl der Dotierung die Funktionsweise des MOS-Elements umkehrt.}
-    \label{fig:schematic}
-\end{figure}
-
-Das MOS-Element wird über ein Paar an in Reihe geschalteten Kondensatoren gemessen. Die gemessene Spannung $U$ über die konstant gehaltene Kapazität ist dann gegeben durch
-
+Anhand des vereinfachten Schaltkreises kann zunächst die Funktionsweise der Messung illustriert werden. Die Spannung $V_0 = U_0 \sin \omega t$ wird über einen Spannungsteiler aus zwei Kondensatoren angelegt. Die Impedanz der Anordnung ist dann
 \begin{equation}
-    \label{eq:cal}
-    U = U_0 \frac{C}{C+C_0}.
+    Z_\mathrm{ges} = Z_\mathrm{tot} + Z_\mathrm{M} = \frac{1}{i \omega C_\mathrm{tot}} + \frac{1}{i \omega C_\mathrm{M}}.
+\end{equation}
+\begin{figure*}
+    \centering
+    \subfloat[Vereinfachte Darstellung der Kapazitätsmessung]{\includegraphics[width=8cm]{files/cal_circuit.png}}
+    \subfloat[Zur Kapazitätsmessung verwendeter Schaltkreis \cite{MOSFET}.]{\includegraphics[width=8cm]{files/mos_circuit.png}}
+    \caption{Verwendete Schaltkreise Zur Messung von Kapazitäten. Mit der vereinfachten Darstellung kann die Kapazitätsmessung unabhängig von der Frequenz der angelegten Spannung einfach nachvollzogen werden und der Aufbau kalibriert werden.}
+    \label{fig:schematic}
+\end{figure*}
+
+
+Für Die gemessene Spannung $U = V_\mathrm{M}$ gilt dann
+\begin{equation}
+\label{eq:cal}
+    U = Z_\mathrm M I = \frac 1 {i\omega C_\mathrm M} \frac{U_0}{Z_\mathrm{ges}} = U_0 \frac{C_\mathrm {tot}}{C_\mathrm M + C_\mathrm {tot}}.
 \end{equation}
 
-
-
-
-
-
+Für die Messung des MOS-Elements ist allerdings nicht nur die gesamte Kapazität bei anlegen einer grossen Wechselspannung interessant, sondern auch das differentielle Verhalten. Deshalb wird für die Messung zusätzlich zur Modulationsspannung $U_0$ noch eine Gatespannung $U_g$ angelegt, die über eine Messung konstant gehalten wird. Damit kann die differentielle Kapazität $\frac{\partial Q}{\partial U}\Big |_{U=U_g}$ des MOS-Elements bei einer bestimmten Gatespannung ermittelt werden. Dazu muss $U_0$ klein gegenüber den betrachteten Werten für $U_g$ gewählt werden, um nur die lokalen Effekte zu messen.
 
 
 \subsection{MOSFET}

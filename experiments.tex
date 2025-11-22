@@ -1,43 +1,46 @@
 
 \subsection{Messung des MOS-Elements}
 \subsubsection{Kalibration der Kapazitätsmessung}
+Zunächst werden anstatt der unbekannten Kapazität des MOS-Elements verschiedene bekannte Kondensatoren mit Kapazität $C$ wie in Abbildung \ref{fig:schematic} (a) dargestellt, angeschlossen und die Spannung $U$ gemessen. In Abbildeng \ref{fig:cal} sind die gemessenen Werte der Spannung $U$ für verschiedene bekannte Kapazitäten $C$ aufgetragen.
 
-\begin{figure}
-   \centering
-   \includegraphics[width=0.9\textwidth]{files/cal.pdf}
-   \caption{Kalibrationskurve für die Messung der Kapazitäten.}
-   \label{fig:cal}
-\end{figure}
-
-Aus der Kurvenanpassung an Gleichung \ref{eq:cal} ergibt sich
+Aus der Kurvenanpassung an Gleichung (\ref{eq:cal}) ergeben sich die Systemparameter
 \begin{equation}
     C_0 = \SI{25.3 +- 3.6}{\nano\farad}
 \end{equation}
+und
 \begin{equation}
-    U_0 = \SI{12.5 +- 1.3}{\milli\volt}
+    U_0 = \SI{12.5 +- 1.3}{\milli\volt}.
 \end{equation}
-Mit dieser Kalibration kann eine unbekannte Kapazität bestimmt werden zu
+Mithilfe dieser Kalibration kann eine unbekannte Kapazität bestimmt werden zu
 \begin{equation}
     C = \frac {C_0}{\frac{U_0}U -1}.
 \end{equation}
 
+\begin{figure}
+   \centering
+   \includegraphics[width=0.9\textwidth]{files/cal.pdf}
+   \caption{Die Auftragung der gemessenen Spannung $U$ in Abhängigkeit der eingesetzten Kapazität $C$ bestätigt den erwarteten Zusammenhang. Aus der Kurvenanpassung an Gleichung \ref{eq:cal} können die Systemparameter bestimmt werden, um später unbekannte Kapazitäten zu messen.}
+   \label{fig:cal}
+\end{figure}
 
 \subsubsection{Charakterisierung des MOS-Elements}
 
 \begin{figure}
    \centering
-   \includegraphics[width=0.9\textwidth]{files/MOS_light.pdf}
-   \caption{Kalibrationskurve für die Messung der Kapazitäten.}
-   \label{fig:MOS_light}
+   \includegraphics[width=0.9\textwidth]{files/MOS_nolight.pdf}
+   \caption{Differentielle Kapazität des verwendeten MOS-Elements in Abhängigkeit von der Gatespannung $U_G$.}
+   \label{fig:MOS_nolight}
 \end{figure}
 
 
 \begin{figure}
    \centering
-   \includegraphics[width=0.9\textwidth]{files/MOS_nolight.pdf}
-   \caption{Kalibrationskurve für die Messung der Kapazitäten.}
-   \label{fig:MOS_nolight}
+   \includegraphics[width=0.9\textwidth]{files/MOS_light.pdf}
+   \caption{Die Auftragung der differentiellen Kapazität des MOS-Elements bei eingeschalteten Licht in Abhängigkeit von der Gatespannung $U_G$ zeigt, dass für große Gatespanunngen bei kleinen  Frequenzen die Kapazzität wieder ansteigt.}
+   \label{fig:MOS_light}
 \end{figure}
+
+
 
 
 
