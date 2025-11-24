@@ -63,7 +63,7 @@ data_mhu = np.array(data_mhu)
 
 print("------Plot mhu_eff-----")
 plt.plot(data_ns[1:], data_mhu)
-plt.xlabel("$n_s$ in $\\frac{C_ox}{L*W*e}~eV$")
+plt.xlabel("$n_s$ in $\\frac{C_{ox}}{L*W*e}~eV$")
 plt.ylabel("$\\mu_{eff}$")
 plt.grid()
 plt.savefig("../files/MOSFET_2_mhu_eff.pdf")
@@ -71,15 +71,15 @@ plt.show()
 
 print("----Calculating mu_FE-----")
 mu_FE = []
-for i in range(len(data_mhu)):
-    mu_FE_temp = data_mhu[i]+ L/(W*e)*(L*W*e/C_ox * dI_SD[i+1]) #Korrigieren
+for i in range(len(data_mhu)-1):
+    mu_FE_temp = data_mhu[i]+ data_ns[i+1]* (data_mhu[i+1]-data_mhu[i])/ (data_ns[i+2]-data_ns[i+1]) #Nummerische Ableitung
     mu_FE.append(mu_FE_temp)
 mu_FE = np.array(mu_FE)
 
 print("------Plot mu_FE-----")
-plt.plot(data_mhu, mu_FE)
+plt.plot(data_ns[1:-1], mu_FE)
 plt.ylabel("$\\mu_{FE}$")
-plt.xlabel("$n_s$ in $\\frac{C_ox}{L*W*e}~eV$")
+plt.xlabel("$n_s$ in $\\frac{C_{ox}}{L*W*e}~eV$")
 plt.grid()
 plt.savefig("../files/MOSFET_2_muFE.pdf")
 plt.show()
