@@ -60,13 +60,6 @@ for i in range(1, len(data_ns)):
     data_mhu.append(L/(W*e)*I_SD[i-1]/V_D*1/data_ns[i])
 data_mhu = np.array(data_mhu)
 
-print("------Plot mhu_eff-----")
-plt.plot(data_ns[1:], data_mhu)
-plt.xlabel("$n_s$ in $\\frac{C_{ox}}{L*W*e}~eV$")
-plt.ylabel("$\\mu_{eff}$")
-plt.grid()
-plt.savefig("../files/MOSFET_1_mhu_eff.pdf")
-plt.show()
 
 print("----Calculating mu_FE-----")
 mu_FE = []
@@ -76,12 +69,21 @@ for i in range(len(data_mhu)-1):
 mu_FE = np.array(mu_FE)
 
 print("------Plot mu_FE-----")
-plt.plot(data_ns[1:-1], mu_FE)
-plt.ylabel("$\\mu_{FE}$")
+plt.plot(data_ns[1:-1], mu_FE, label="$\\mu_{FE}$")
+plt.plot(data_ns[1:-1], data_mhu[:-1], label="$\\mu_{eff}$")
+plt.legend()
+plt.ylabel("$\\mu in \\frac{L^2}{C_{ox}} \\frac{1}{k \\cdot \\Omega \\cdot e_0}$")
 plt.xlabel("$n_s$ in $\\frac{C_{ox}}{L*W*e}~eV$")
 plt.grid()
-plt.savefig("../files/MOSFET_1_muFE.pdf")
+plt.savefig("../files/MOSFET_mu_1_together.pdf")
 plt.show()
+
+print("-------Getting the scattering time tau-------")
+m_eff = 0.19 * 9.11e-31  # effective mass
+mu_eff_max = max(data_mhu)
+print(f"The maximum effective mobility mu_eff_max is {mu_eff_max} in units of L^2/(C_ox * k * Ohm * e0)")
+tau = mu_eff_max * m_eff / e
+print(f"The scattering time tau is {tau} s for temperature 300K")
 
 
 
