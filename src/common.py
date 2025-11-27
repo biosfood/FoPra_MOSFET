@@ -16,7 +16,6 @@ def setAxis(x, y):
 
 def doRead(filename):
     with open(f"data/{filename}.csv") as file:
-        print(filename)
         reader = csv.reader(file, delimiter=";", quotechar='"')
         names = next(reader)
         units = [unit if unit == "string" else u(unit) for unit in next(reader)]
