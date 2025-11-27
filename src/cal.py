@@ -13,10 +13,10 @@ def model(C, C0, U0):
 
 
 fig, ax = plt.subplots()
+C0, U0 = fit(model, C, U, [1*u.nF, 1*u.volt], ax)
 for current_F in F:
     mask = np.array([f.value == current_F.value for f in f], dtype=np.bool)
     errorbar(ax, C[mask], U[mask])
-C0, U0 = fit(model, C, U, [1*u.nF, 1*u.volt], ax)
 ax.set(ylabel="$U$ in $\\SI{}{\\milli\\volt}$")
 ax.set(xlabel="$C$ in $\\SI{}{\\nano\\farad}$")
 ax.legend([
