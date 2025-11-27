@@ -76,6 +76,16 @@ def errorbar(ax, x, y, **kwargs):
     kwargs = dict(errorbarPreset, **kwargs)
     ax.errorbar(xValue, yValue, xerr=xError, yerr=yError, **kwargs)
 
+def plot(ax, x, y, **kwargs):
+    xValue = [x.value if isinstance(x, Measurement) else x for x in x]
+    xError = [x.error if isinstance(x, Measurement) else 0 for x in x]
+    yValue = [y.value if isinstance(y, Measurement) else y for y in y]
+    yError = [y.error if isinstance(y, Measurement) else 0 for y in y]
+    kwargs = dict(**kwargs)
+    print(xValue, yValue)
+    ax.plot(xValue, yValue)
+
+
 import scipy
 def average(x):
     xError = 0
