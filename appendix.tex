@@ -1,1 +1,19 @@
 \section{Betrachtete Fehler}
+Alle Messungen werden digital erhoben. Für Messgrössen ist daher eine Ableseunsicherheit
+\begin{equation}
+    u(\mu) = \frac a {2 \sqrt{3}}
+\end{equation}
+mit $a$ der Schrittweite des Messgeräts anzusetzen \cite{ABW}.
+
+Die Frequenz der angelegten Spannung wird von einem {\it EG\&G Model 5210} Lock-in Amplifier erzeugt. Die Unsicherheit für die Frequenz $f$ der angelegten Spannung beträgt nach den Angaben des Herstellers \cite{EGG5210}
+\begin{equation}
+    u(f) = f \cdot 2 \%.
+\end{equation}
+
+In für die Messung der Amplitude der Wechselspannung, die ein Bauteil in Antwort auf eine angelegte Spannung erzeugt wird mit diesem Lock-in amplifier auch gemessen. Die Unsicherheit für die Spannungsmessung ist hier durch die Schrittweite von $\SI{1}{\micro\volt}$ bestimmt \cite{EGG5210}.
+
+Wird eine Messung mit einem Voltage-sweep für verschiedene Angelegte Spannungen durchgeführt, werden diese Spannungen mit einem {\it HP 4140B pA Meter} erzeugt. Im verwendeten Spannungsbereich von $\pm \SI{10}{\volt}$ beträgt die Unsicherheit dann \cite{HP4140B}
+\begin{equation}
+    u(U) = 0.07\% + \SI{17}{\milli\volt}.
+\end{equation}
+Zusätzlich besteht eine Unsicherheit von $\pm 0.5\%$ typischer Nichtlinearität im verwendeten Spannungsbereich \cite{HP4140B}.
