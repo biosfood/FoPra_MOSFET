@@ -11,7 +11,11 @@ for light in ["light", "nolight"]:
         globals().update((name, value) for name, value in doRead(f"MOS_{f}_{light}").items())
         C = [C0 / (U0 / U - 1) for U in U]
         plot(ax, [V_G/ (1*u.V) for V_G in V_G], [C/ (1 * u.nF) for C in C])
-    
+    plt.legend([
+        "$f = \\SI{64}{\\hertz}$",
+        "$f = \\SI{640}{\\hertz}$",
+        "$f = \\SI{6400}{\\hertz}$",
+        ])
     ax.set(xlabel="$V_G$ in $\\SI{}{\\volt}$")
     ax.set(ylabel="$C$ in $\\SI{}{\\nano\\farad}$")
     fig.savefig(f"files/MOS_{light}.pdf")
