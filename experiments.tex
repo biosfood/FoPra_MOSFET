@@ -1,39 +1,81 @@
 
 \subsection{Messung des MOS-Elements}
 \subsubsection{Kalibration der Kapazitätsmessung}
+\label{sec:cal}
 Zunächst werden anstatt der unbekannten Kapazität des MOS-Elements verschiedene bekannte Kondensatoren mit Kapazität $C$ wie in Abbildung \ref{fig:schematic} (a) dargestellt, angeschlossen und die Spannung $U$ gemessen. In Abbildeng \ref{fig:cal} sind die gemessenen Werte der Spannung $U$ für verschiedene bekannte Kapazitäten $C$ aufgetragen.
 
-Aus der Kurvenanpassung an Gleichung (\ref{eq:cal}) ergeben sich die Systemparameter
-\begin{equation}
-    C_0 = \SI{25.3 +- 3.6}{\nano\farad}
-\end{equation}
-und
-\begin{equation}
-    U_0 = \SI{12.5 +- 1.3}{\milli\volt}.
-\end{equation}
-Mithilfe dieser Kalibration kann eine unbekannte Kapazität bestimmt werden zu
-\begin{equation}
-    C = \frac {C_0}{\frac{U_0}U -1}.
-\end{equation}
-
-Es besteht eine kleine Abhängigkeit von der Frequenz $f$ der angelegten Spannung $U$. Diese entstehen aus nicht beachteten Effekten anderer Impedanzen, die nicht einem $\frac 1 f$-Verlauf folgen. Weil diese Effekte für die betrachteten Frequenzen aber sehr klein sind, werden sie in dieser Betrachtung vernachlässigt. 
-
-\begin{figure}
+\begin{figure}[H]
    \centering
-   \includegraphics[width=0.9\textwidth]{files/cal.pdf}
+   \includegraphics[width=0.8\textwidth]{files/cal.pdf}
    \caption{Die Auftragung der gemessenen Spannung $U$ in Abhängigkeit der eingesetzten Kapazität $C$ bestätigt den erwarteten Zusammenhang. Aus der Kurvenanpassung an Gleichung \ref{eq:cal} können die Systemparameter bestimmt werden, um später unbekannte Kapazitäten zu messen. Eine kleine Abhängigkeit des Verlaufes von der Frequenz der angelegten Spannung ist auf nicht beachtete Systemvariablen zurückzuführen.}
    \label{fig:cal}
 \end{figure}
+
+Aus der Kurvenanpassung an Gleichung (\ref{eq:cal}) ergeben sich die Systemparameter mit $f = \SI{64 +- 1.3}{\hertz}$
+\begin{equation}
+    C_0 = \SI{24.6 +- 2.5}{\nano\farad}
+\end{equation}
+und
+\begin{equation}
+    U_0 = \SI{12.50 +- 0.94}{\milli\volt}.
+\end{equation}
+
+Für $f = \SI{640 +- 13}{\hertz}$ ist
+\begin{equation}
+    C_0 = \SI{25.6 +- 2.6}{\nano\farad}
+\end{equation}
+und
+\begin{equation}
+    U_0 = \SI{12.73 +- 0.98}{\milli\volt},
+\end{equation}
+und für $f = \SI{6400 +- 128}{\hertz}$ gilt
+\begin{equation}
+    C_0 = \SI{21.0 +-1.9}{\nano\farad}
+\end{equation}
+und
+\begin{equation}
+    U_0 = \SI{10.50 +- 0.66}{\milli\volt}.
+\end{equation}
+
+Mithilfe dieser Kalibration kann eine unbekannte Kapazität bestimmt werden zu
+\begin{equation}
+   \label{eq:capacity}
+    C = \frac {C_0}{\frac{U_0}U -1}.
+\end{equation}
+
+Es besteht eine geringe Abhängigkeit von der Frequenz $f$ der angelegten Spannung $U$. Diese entstehen aus nicht beachteten Effekten anderer Impedanzen, die nicht einem $\frac 1 f$-Verlauf folgen.  Zur Berücksichtigung dieser Effekte werden zu verschiedenen Frequenzen die verschiedenen Systemparameter $C_0$ und $U_0$ verwerdet.
 
 \subsubsection{Charakterisierung des MOS-Elements}
 
 \begin{figure}
    \centering
-   \includegraphics[width=0.9\textwidth]{files/MOS_nolight.pdf}
-   \caption{Differentielle Kapazität des verwendeten MOS-Elements in Abhängigkeit von der Gatespannung $U_G$.}
+   \includegraphics[width=0.75\textwidth]{files/MOS_nolight.pdf}
+   \caption{Differentielle Kapazität des verwendeten MOS-Elements in Abhängigkeit von der Gatespannung $U_G$. Aus dem Verlauf der Kapazität kann die Dotierungsart des verwendeten Halbleiters als ein p-type-Halbleiter identifiziert werden.}
    \label{fig:MOS_nolight}
 \end{figure}
+Mit der in Abschnitt \ref{sec:cal} kalibrierten Kapazitätsmessung wird ein MOS Element charakterisiert. Dazu werden für verschiedene Gatespannungen $V_G$ die differentielle Kapazität $C$ des MOS Elements mit Gleichung (\ref{eq:capacity}) bestimmt. In Abbildung \ref{fig:MOS_nolight} ist die Kapazität $C$ des MOS Elements für Gatespannungen zwischen $\SI{-8}{\volt}$ und $\SI{8}{\volt}$ aufgetragen.
 
+\subsubsection*{Identifizierung der Dotierungsart}
+Es fällt hierbei auf, dass für negative Gatespannungen die Kapazität groß wird. Dies entspricht der Akkumulationsphase. Für positive Gatespannungen bricht die Kapazität zusammen, was mit der Verarmungsphase zu identifizieren ist. Durch Vergliech mit Abbildung \ref{fig:MOS_bands} kann die Dotierart des MOS Elements mit einer $p$-type Dotierung identifiziert werden.
+
+\subsubsection*{Bestimmung der Oxidschichtdicke}
+Wird das MOS-Element als ein Plattenkondensator mit dem Siliziumoxid als das Dielektrikum modeliert, gilt für die Kapazität $C$
+\begin{equation}
+   C = \frac{\epsilon_0 \epsilon A}{d}.
+\end{equation}
+In der Akkumulationsphase folgt die Kapazität des MOS Elements nur aus der Ansammlung der freien Ladungsträgern an der Oxidschicht. Die Kapazität der Oxidschicht $C_{ox}$ ist also in der Akkumulationsphase gleich der Kapazzität $C$ des MOS-Elements. Dann ist die Dicke $d$ der Oxidschicht gegeben durch
+\begin{equation}
+   d = \frac{\epsilon_0 \epsilon A}{C_{ox}}.
+\end{equation}
+Für die Kapazität $C_{ox}$ wird der gewichtete Mittelwert \cite{ABW} $\bar C_{ox} = \SI{8.5 +- 1.2}{\nano\farad}$ der maximalen gemessenen Kapazität für die verschiedenen verwendeten Frequenzen $f$ genutzt. Mit $\epsilon = 3.9$ \cite{gray2009} und $A = \pi (\SI{5}{\milli\meter})^2$ \cite{MOSFET} gilt dann
+\begin{equation}
+   d = \SI[]{318+-45}{\nano\meter}
+\end{equation}
+
+\subsubsection*{Messung des MOS Elements unter Lichteinwirkung}
+In Abbildung \ref{fig:MOS_light} ist die differentielle Kapazität $C$ des MOS-Elements analog zu Abbildung \ref{fig:MOS_nolight} aufgetragen, für diese Messungen wurde allerdings das Element mit einer LED beleuchtet. Dadurch derden im Halbleiter Elektron-Loch-Paare erzeugt und eine Inversionsphase ist möglich. Für geringe Frequenzen $f$ wird also ein Anstieg der Kapazität für höhere Gatespannungen beobachtet.
+
+Für hohe Frequenzen bleibt der Verlauf von $C(V_G)$ unverändert gegenüber den Messungen ohne Beleuchtung. Dies liegt daran, dass für hohe Frequenzen die Erzeugung der Elektron-Loch-Paare zu langsam ist, damit sie sich an der Oxidschicht anlagern können und eine Inversion erzeugen. Die Inversionsphase kann dann nicht gemessen werden.
 
 \begin{figure}
    \centering

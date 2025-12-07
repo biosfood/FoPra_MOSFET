@@ -83,7 +83,7 @@ def plot(ax, x, y, **kwargs):
     yError = [y.error if isinstance(y, Measurement) else 0 for y in y]
     kwargs = dict(**kwargs)
     print(xValue, yValue)
-    ax.plot(xValue, yValue)
+    ax.plot(xValue, yValue, **kwargs)
 
 
 import scipy
