@@ -39,6 +39,7 @@ def fit(model, x, y, estimate, ax = None, label="", exclude=[]):
     kvargs = {}
     xunit = [x.units for x in x[0]] if x[0] is tuple else x[0].units
     yunit = [y.units for y in y[0]] if y[0] is tuple else y[0].units
+    #print([(x[i] / xunit).value.magnitude for i in range(len(x)) if i not in exclude])
     data = odr.RealData(
         [x[i].value / xunit for i in range(len(x)) if i not in exclude],
         [y[i].value / yunit for i in range(len(y)) if i not in exclude],
@@ -82,7 +83,6 @@ def plot(ax, x, y, **kwargs):
     yValue = [y.value if isinstance(y, Measurement) else y for y in y]
     yError = [y.error if isinstance(y, Measurement) else 0 for y in y]
     kwargs = dict(**kwargs)
-    print(xValue, yValue)
     ax.plot(xValue, yValue, **kwargs)
 
 
